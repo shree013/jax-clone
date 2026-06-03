@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-jax-cream text-gray-900 overflow-x-hidden;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Impact, 'Arial Black', sans-serif;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+}
+@keyframes glowDown {
+  0% {
+    opacity: 0.3;
+    transform: translateY(-5px);
+    box-shadow: 0 0 5px #FF6B00;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+    box-shadow: 0 0 15px #FFB800, 0 0 30px #FF6B00;
+  }
+  100% {
+    opacity: 0.3;
+    transform: translateY(15px);
+    box-shadow: 0 0 5px #FF6B00;
+  }
+}
+/* Dust particle glow animation */
+@keyframes dustPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+  }
+}
+
+/* Floating animation for idle state */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+/* Crunch text shake */
+@keyframes crunchShake {
+  0%, 100% { transform: rotate(-5deg) translateX(0); }
+  25% { transform: rotate(-5deg) translateX(-5px); }
+  75% { transform: rotate(-5deg) translateX(5px); }
+}
+
+/* Add custom font if available */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+/* ===== BUTTON 30 STYLE ===== */
+.button-30 {
+  align-items: center;
+  appearance: none;
+  background-color: #FCFCFD;
+  border-radius: 4px;
+  border-width: 0;
+  box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px,
+              rgba(45, 35, 66, 0.3) 0 7px 13px -3px,
+              #D6D6E7 0 -3px 0 inset;
+  box-sizing: border-box;
+  color: #36395A;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: "JetBrains Mono", monospace;
+  height: 40px;
+  justify-content: center;
+  line-height: 1;
+  list-style: none;
+  overflow: hidden;
+  padding-left: 16px;
+  padding-right: 16px;
+  position: relative;
+  text-align: left;
+  text-decoration: none;
+  transition: box-shadow .15s, transform .15s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+  will-change: box-shadow, transform;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.button-30:focus {
+  box-shadow: #D6D6E7 0 0 0 1.5px inset, 
+              rgba(45, 35, 66, 0.4) 0 2px 4px, 
+              rgba(45, 35, 66, 0.3) 0 7px 13px -3px, 
+              #D6D6E7 0 -3px 0 inset;
+}
+
+.button-30:hover {
+  box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, 
+              rgba(45, 35, 66, 0.3) 0 7px 13px -3px, 
+              #D6D6E7 0 -3px 0 inset;
+  transform: translateY(-2px);
+}
+
+.button-30:active {
+  box-shadow: #D6D6E7 0 3px 7px inset;
+  transform: translateY(2px);
+}
+
+/* ===== SHOP NOW BUTTON - ORANGE ACCENT ===== */
+.button-shop {
+  background: linear-gradient(135deg, #FF6B00, #FFB800);
+  color: white;
+  box-shadow: rgba(255, 107, 0, 0.4) 0 2px 4px,
+              rgba(255, 107, 0, 0.3) 0 7px 13px -3px,
+              #CC5500 0 -3px 0 inset;
+}
+
+.button-shop:focus {
+  box-shadow: #CC5500 0 0 0 1.5px inset,
+              rgba(255, 107, 0, 0.4) 0 2px 4px,
+              rgba(255, 107, 0, 0.3) 0 7px 13px -3px,
+              #CC5500 0 -3px 0 inset;
+}
+
+.button-shop:hover {
+  box-shadow: rgba(255, 107, 0, 0.4) 0 4px 8px,
+              rgba(255, 107, 0, 0.3) 0 7px 13px -3px,
+              #CC5500 0 -3px 0 inset;
+}
+
+.button-shop:active {
+  box-shadow: #CC5500 0 3px 7px inset;
+}
+
