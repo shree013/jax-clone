@@ -337,33 +337,26 @@ const Hero = () => {
     <section 
       ref={containerRef}
       id="hero"
-      className="relative w-full min-h-[115px] overflow-hidden flex flex-col"
+      className="relative w-full min-h-[115vh] overflow-hidden flex flex-col"
       style={{ backgroundColor: '#FDC230' }}
     >
-      {/* Header */}
-      <nav className="relative z-50 flex items-center justify-between px-6 md:px-12 py-6">
-        <div 
-  className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter"
-  style={{ 
-    position: 'absolute',
-    right: '20px',
-    top: '20px',
-    fontSize: 'clamp(2.5rem, 8vw, 4.5rem)',
-    fontFamily: "Impact, 'Arial Black', sans-serif", 
-    color: '#FF6B00', 
-    WebkitTextStroke: '1px #000', 
-    textShadow: '3px 3px 0px #FFB800',
-    zIndex: 100
-  }}
->
-  JAX
-</div>
-        <div className="flex items-center gap-4 md:gap-8">
-          <span className="bg-black text-white px-4 py-2 rounded-full text-sm font-bold tracking-wider border-2 border-white">NEW</span>
-          <a href="#" className="text-sm md:text-base font-bold tracking-wide text-black hover:underline">Discover Jax Max</a>
-        </div>
-        <button className="bg-black text-white px-6 py-3 rounded-full font-bold text-sm tracking-wider">MENU</button>
-      </nav>
+      {/* Hero headline */}
+      <div className="relative z-50 flex flex-col items-center justify-center pt-28 pb-4 text-center px-6">
+        
+        <h1
+          className="font-black uppercase leading-none"
+          style={{
+            fontFamily: "Impact, 'Arial Black', sans-serif",
+            fontSize: 'clamp(3.5rem, 12vw, 8rem)',
+            color: '#FF6B00',
+            WebkitTextStroke: '2px #000',
+            textShadow: '4px 4px 0px #FFB800',
+          }}
+        >
+          JAX SNACKS
+        </h1>
+        <p className="text-black/70 font-bold tracking-wider uppercase text-sm md:text-base mt-3">Made with real cheese. Built for the crunch.</p>
+      </div>
 
       {/* Black Angled Panel */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
@@ -386,8 +379,8 @@ const Hero = () => {
             }}
           >
             {/* Drag hint */}
-            <div className="absolute -top-15 left-2/3 transform -translate-x-1/2 text-white/60 text-sm font-bold tracking-wider uppercase animate-pulse pointer-events-none">
-              Drag me!
+            <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-white/70 text-xs font-bold tracking-widest uppercase animate-pulse pointer-events-none whitespace-nowrap" style={{textShadow:'0 1px 4px rgba(0,0,0,0.5)'}}>
+              ✦ Drag me! ✦
             </div>
 
             {/* LEFT HALF */}

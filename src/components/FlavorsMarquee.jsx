@@ -4,20 +4,23 @@ import gsap from 'gsap';
 const FlavorsMarquee = () => {
   const marqueeRef = useRef(null);
 
+  const animRef = useRef(null);
+
   useLayoutEffect(() => {
     const marquee = marqueeRef.current;
-    // Duplicate content for seamless loop
     const content = marquee.innerHTML;
     marquee.innerHTML = content + content + content;
 
-    // Infinite scroll animation
-    gsap.to(marquee, {
+    animRef.current = gsap.to(marquee, {
       x: "-33.333%",
       duration: 25,
       ease: "none",
       repeat: -1
     });
   }, []);
+
+  const pause = () => animRef.current?.pause();
+  const resume = () => animRef.current?.resume();
 
   const flavors = [
     { text: "CHEDDAR CHEESE", opacity: "opacity-20" },
@@ -29,7 +32,7 @@ const FlavorsMarquee = () => {
   ];
 
   return (
-    <section className="py-16 lg:py-20 bg-jax-orange overflow-hidden relative">
+    <section className="py-16 lg:py-20 bg-jax-orange overflow-hidden relative cursor-pointer" onMouseEnter={pause} onMouseLeave={resume}>
       <div className="relative">
         <div ref={marqueeRef} className="flex whitespace-nowrap">
           {flavors.map((flavor, index) => (
