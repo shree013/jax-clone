@@ -51,9 +51,23 @@ const Footer = () => {
             </div>
           </div>
 
+          {/* Newsletter */}
+          <div className="footer-wave__newsletter">
+            <p className="footer-wave__heading" style={{marginBottom:'0.5rem'}}>Stay Crunchy</p>
+            <form className="footer-newsletter-form" onSubmit={e => e.preventDefault()}>
+              <input type="email" placeholder="your@email.com" className="footer-newsletter-input" aria-label="Email address" />
+              <button type="submit" className="footer-newsletter-btn">Subscribe</button>
+            </form>
+          </div>
+
           {/* Bottom Section */}
           <div className="footer-wave__bottom">
             <p className="footer-wave__copyright">&copy; 2026 Jax Snacks. All Rights Reserved.</p>
+            <div className="footer-socials">
+              {['Instagram','TikTok','Twitter','Facebook'].map(s => (
+                <a key={s} href="#" className="footer-social-link" aria-label={s}>{s[0]}</a>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -133,10 +147,15 @@ const Footer = () => {
             text-align: center;
           }
 
-          .footer-wave__copyright {
-            font-size: 0.875em;
-            color: #adb5bd;
-          }
+          .footer-wave__newsletter { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #3b3f44; }
+          .footer-newsletter-form { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+          .footer-newsletter-input { flex: 1; min-width: 160px; padding: 0.6rem 1rem; border-radius: 9999px; border: 1px solid #3b3f44; background: #2e3136; color: #fff; font-size: 0.875rem; outline: none; transition: border-color 0.2s; }
+          .footer-newsletter-input:focus { border-color: #FF6B00; }
+          .footer-newsletter-btn { padding: 0.6rem 1.25rem; border-radius: 9999px; background: #FF6B00; color: #fff; font-weight: bold; font-size: 0.875rem; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; white-space: nowrap; }
+          .footer-newsletter-btn:hover { background: #e55c00; transform: translateY(-1px); }
+          .footer-socials { display: flex; gap: 0.75rem; align-items: center; }
+          .footer-social-link { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #3b3f44; color: #fff; font-weight: bold; font-size: 0.85rem; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+          .footer-social-link:hover { background: #FF6B00; transform: translateY(-2px); }
 
           @media (min-width: 600px) {
             .footer-wave__main-grid {

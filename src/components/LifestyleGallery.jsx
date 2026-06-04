@@ -16,6 +16,8 @@ const LifestyleGallery = () => {
     const ctx = gsap.context(() => {
       // Heading reveal
       gsap.from(headingRef.current, {
+        
+
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 80%",
